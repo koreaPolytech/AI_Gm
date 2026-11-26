@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI융합시스템과 배너</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;500;700&family=Space+Grotesk:wght@400;500&family=Noto+Sans+KR:wght@900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #030b1f;
+    --navy: #06194a;
+    --blue: #1b5cff;
+    --cyan: #3fe4ff;
+    --mint: #34f5b5;
+    --emerald: #0a6b4f;
+    --gold: #ffd76a;
+    --text: #f4f8ff;
+    --muted: rgba(220, 234, 255, 0.62);
+    --hair: rgba(190, 230, 255, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #01050f; min-height: 100%; }
+  body { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+
+  .banner {
+    position: relative;
+    width: 100%;
+    max-width: 2000px;
+    aspect-ratio: 2000 / 621;
+    overflow: hidden;
+    isolation: isolate;
+    container-type: inline-size;
+    color: var(--text);
+    font-family: "IBM Plex Sans KR", sans-serif;
+    background:
+      radial-gradient(ellipse 26% 60% at 50% 46%, rgba(120, 240, 255, 0.28), transparent 70%),
+      radial-gradient(ellipse 50% 90% at 8% 30%, rgba(27, 92, 255, 0.55), transparent 65%),
+      radial-gradient(ellipse 50% 90% at 96% 70%, rgba(20, 200, 140, 0.42), transparent 65%),
+      linear-gradient(100deg, var(--ink) 0%, var(--navy) 30%, #072f5c 52%, #06403c 74%, #041f1a 100%);
+  }
+
+  /* 배경 레이어 */
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .grid {
+    background-image:
+      linear-gradient(rgba(140, 210, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140, 210, 255, 0.07) 1px, transparent 1px);
+    background-size: 2.5cqw 2.5cqw;
+    mask-image: radial-gradient(ellipse 70% 90% at 50% 50%, #000 20%, transparent 75%);
+  }
+  .grain {
+    opacity: 0.12; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette { background: radial-gradient(ellipse 85% 100% at 50% 50%, transparent 55%, rgba(0, 4, 14, 0.7) 100%); }
+
+  .flow path { stroke-dasharray: 6 14; animation: flow 6s linear infinite; }
+  .flow path:nth-child(2n) { animation-duration: 9s; }
+  .flow path:nth-child(3n) { animation-duration: 12s; animation-direction: reverse; }
+  @keyframes flow { to { stroke-dashoffset: -400; } }
+  .pulse { animation: pulse 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .pulse:nth-of-type(2n) { animation-delay: -1.4s; }
+  @keyframes pulse { 50% { opacity: 0.25; transform: scale(0.6); } }
+
+  /* 콘텐츠 */
+  .content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding-bottom: 1.2cqw;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.9cqw;
+    font: 500 0.95cqw/1 "Space Grotesk", sans-serif;
+    letter-spacing: 0.42em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: ""; width: 3.2cqw; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan));
+  }
+  .eyebrow::after { transform: scaleX(-1); }
+
+  .campus {
+    margin-top: 1.5cqw;
+    font-weight: 300; font-size: 1.55cqw; letter-spacing: 0.32em;
+    color: rgba(230, 242, 255, 0.85);
+  }
+  .title {
+    margin-top: 0.4cqw;
+    font: 900 5.6cqw/1.05 "Noto Sans KR", sans-serif;
+    letter-spacing: -0.035em;
+    background: linear-gradient(180deg, #ffffff 30%, #b9ecff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0.4cqw 1.6cqw rgba(40, 180, 255, 0.35));
+  }
+  .title .ai {
+    background: linear-gradient(100deg, var(--cyan) 0%, #8af7ff 45%, var(--mint) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.15em;
+  }
+  .rule {
+    width: 7cqw; height: 0.22cqw; margin: 1.5cqw auto 0;
+    border-radius: 1cqw;
+    background: linear-gradient(90deg, var(--blue), var(--cyan), var(--mint));
+    box-shadow: 0 0 1.2cqw rgba(63, 228, 255, 0.7);
+  }
+
+  .benefits {
+    margin-top: 1.7cqw;
+    display: flex; align-items: center; gap: 1.4cqw;
+  }
+  .chip {
+    position: relative;
+    display: flex; align-items: center; gap: 1cqw;
+    padding: 0.85cqw 1.6cqw 0.85cqw 1.1cqw;
+    border-radius: 99cqw;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1cqw 2.4cqw rgba(0, 8, 30, 0.45);
+  }
+  .chip::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(120deg, rgba(120, 220, 255, 0.8), rgba(255, 255, 255, 0.1) 40%, rgba(80, 255, 190, 0.7));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .chip .co {
+    font-weight: 500; font-size: 1.35cqw; color: var(--text);
+    padding-right: 1cqw; border-right: 1px solid var(--hair);
+  }
+  .chip .perk {
+    font-weight: 700; font-size: 1.85cqw; letter-spacing: -0.01em; color: var(--gold);
+    text-shadow: 0 0 1.4cqw rgba(255, 200, 80, 0.35);
+  }
+  .chip .dot {
+    width: 0.55cqw; height: 0.55cqw; border-radius: 50%;
+    background: var(--cyan); box-shadow: 0 0 0.8cqw var(--cyan);
+  }
+  .chip.hana .dot { background: var(--mint); box-shadow: 0 0 0.8cqw var(--mint); }
+  .times { font: 400 1.6cqw/1 "Space Grotesk", sans-serif; color: var(--muted); }
+
+  .corner {
+    position: absolute; font: 500 0.78cqw/1.6 "Space Grotesk", sans-serif;
+    letter-spacing: 0.22em; text-transform: uppercase; color: rgba(200, 225, 255, 0.45);
+  }
+  .corner.tl { left: 2.6cqw; top: 2.2cqw; }
+  .corner.br { right: 2.6cqw; bottom: 2cqw; text-align: right; }
+  .corner b { color: var(--cyan); font-weight: 500; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow path, .pulse { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="banner" role="img" aria-label="광명융합기술교육원 AI융합시스템과 — 시스원 채용연계, 하나금융TI 채용우대">
+    <div class="layer grid"></div>
+    <canvas class="layer" id="fx"></canvas>
+
+    <svg class="layer" viewBox="0 0 2000 621" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="lineL" x1="0" x2="1">
+          <stop offset="0" stop-color="#3b7bff" stop-opacity="0"/>
+          <stop offset="0.6" stop-color="#6fd8ff" stop-opacity="0.75"/>
+          <stop offset="1" stop-color="#cffaff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lineR" x1="1" x2="0">
+          <stop offset="0" stop-color="#14c58a" stop-opacity="0"/>
+          <stop offset="0.6" stop-color="#5cffc6" stop-opacity="0.7"/>
+          <stop offset="1" stop-color="#cffff0" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="node">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="0.4" stop-color="#8ff0ff" stop-opacity="0.8"/>
+          <stop offset="1" stop-color="#3fe4ff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 양쪽에서 중앙으로 흐르는 데이터 스트림 -->
+      <g class="flow" fill="none" stroke-linecap="round">
+        <g stroke="url(#lineL)">
+          <path d="M-20 70  C 300 110, 560 220, 760 300" stroke-width="1.6"/>
+          <path d="M-20 160 C 280 190, 560 260, 760 305" stroke-width="2.4"/>
+          <path d="M-20 250 C 300 260, 560 290, 760 310" stroke-width="1.2"/>
+          <path d="M-20 340 C 300 335, 560 320, 760 314" stroke-width="2.8"/>
+          <path d="M-20 430 C 290 410, 560 350, 760 318" stroke-width="1.4"/>
+          <path d="M-20 540 C 300 480, 560 380, 760 322" stroke-width="2"/>
+        </g>
+        <g stroke="url(#lineR)">
+          <path d="M2020 90  C 1700 130, 1440 230, 1240 300" stroke-width="1.6"/>
+          <path d="M2020 200 C 1720 220, 1440 270, 1240 306" stroke-width="2.4"/>
+          <path d="M2020 320 C 1700 318, 1440 314, 1240 312" stroke-width="1.2"/>
+          <path d="M2020 420 C 1720 400, 1440 350, 1240 317" stroke-width="2.6"/>
+          <path d="M2020 530 C 1700 480, 1440 380, 1240 322" stroke-width="1.6"/>
+        </g>
+      </g>
+
+      <!-- 신경망 노드 (좌/우 장식) -->
+      <g fill="none" stroke="#9fe6ff" stroke-opacity="0.22" stroke-width="1">
+        <path d="M150 120 L290 200 L210 330 L360 420 L250 520 M290 200 L420 150 M210 330 L90 400 M360 420 L470 360"/>
+        <path d="M1850 110 L1710 190 L1790 320 L1640 410 L1760 510 M1710 190 L1580 140 M1790 320 L1910 390 M1640 410 L1530 360" stroke="#8effd2"/>
+      </g>
+      <g>
+        <circle class="pulse" cx="150" cy="120" r="9" fill="url(#node)"/>
+        <circle class="pulse" cx="290" cy="200" r="13" fill="url(#node)"/>
+        <circle class="pulse" cx="210" cy="330" r="10" fill="url(#node)"/>
+        <circle class="pulse" cx="360" cy="420" r="12" fill="url(#node)"/>
+        <circle class="pulse" cx="250" cy="520" r="8" fill="url(#node)"/>
+        <circle class="pulse" cx="420" cy="150" r="7" fill="url(#node)"/>
+        <circle class="pulse" cx="1850" cy="110" r="9" fill="url(#node)"/>
+        <circle class="pulse" cx="1710" cy="190" r="13" fill="url(#node)"/>
+        <circle class="pulse" cx="1790" cy="320" r="10" fill="url(#node)"/>
+        <circle class="pulse" cx="1640" cy="410" r="12" fill="url(#node)"/>
+        <circle class="pulse" cx="1760" cy="510" r="8" fill="url(#node)"/>
+        <circle class="pulse" cx="1580" cy="140" r="7" fill="url(#node)"/>
+      </g>
+
+      <!-- 포인트: 얇은 HUD 링 -->
+      <g fill="none" stroke-linecap="round">
+        <circle cx="1000" cy="300" r="250" stroke="#8fe9ff" stroke-opacity="0.08"/>
+        <circle cx="1000" cy="300" r="290" stroke="#8fe9ff" stroke-opacity="0.12" stroke-dasharray="2 10"/>
+        <path d="M1000 10 A290 290 0 0 1 1265 180" stroke="#3fe4ff" stroke-opacity="0.55" stroke-width="2"/>
+        <path d="M1000 590 A290 290 0 0 1 735 420" stroke="#34f5b5" stroke-opacity="0.5" stroke-width="2"/>
+      </g>
+    </svg>
+
+    <div class="layer grain"></div>
+    <div class="layer vignette"></div>
+
+    <div class="corner tl">KOPO · <b>Gwangmyeong</b><br>Convergence Technology Campus</div>
+    <div class="corner br">AI × System<br><b>Career Track</b></div>
+
+    <div class="content">
+      <div class="eyebrow">Department of AI Convergence Systems</div>
+      <div class="campus">광명융합기술교육원</div>
+      <h1 class="title"><span class="ai">AI</span>융합시스템과</h1>
+      <div class="rule"></div>
+      <div class="benefits">
+        <div class="chip sysone"><span class="dot"></span><span class="co">시스원</span><span class="perk">채용연계</span></div>
+        <span class="times">×</span>
+        <div class="chip hana"><span class="dot"></span><span class="co">하나금융TI</span><span class="perk">채용우대</span></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// 은은한 빛 입자
+(() => {
+  const canvas = document.getElementById("fx");
+  const ctx = canvas.getContext("2d");
+  const W = 2000, H = 621, CX = 1000, CY = 310;
+  canvas.width = W; canvas.height = H;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const spawn = (p = {}) => {
+    const left = Math.random() < 0.5;
+    return Object.assign(p, {
+      x: left ? rand(-50, 600) : rand(1400, 2050), y: rand(0, H),
+      r: rand(0.6, 2.4), v: rand(0.25, 1.1), tw: rand(0, 6.28),
+      c: left ? "143,232,255" : "120,255,205",
+    });
+  };
+  const ps = Array.from({ length: 110 }, () => spawn());
+
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of ps) {
+      const dx = CX - p.x, dy = CY - p.y, d = Math.hypot(dx, dy);
+      const a = (0.35 + 0.45 * Math.sin(t / 700 + p.tw)) * Math.min(1, d / 260);
+      ctx.fillStyle = `rgba(${p.c},${Math.max(0.05, a)})`;
+      ctx.shadowColor = `rgba(${p.c},0.9)`; ctx.shadowBlur = p.r * 6;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      if (!reduce) {
+        p.x += (dx / d) * p.v; p.y += (dy / d) * p.v * 0.6;
+        if (d < 180) spawn(p);
+      }
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
