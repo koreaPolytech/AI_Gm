@@ -1,4 +1,4 @@
-# AIGm
+# AI_Gm
 
 GitHub Pages로 배포하는 정적 페이지 모음입니다.
 
@@ -10,4 +10,4 @@ GitHub Pages로 배포하는 정적 페이지 모음입니다.
 | AWS 구축실습 타이틀 | `aws_title.html` (+ `aws_title.png`, `aws_title_small.png`) |
 
 배포: Settings → Pages → Source를 `Deploy from a branch`, 브랜치 `main` / `/ (root)`로 설정.
-주소: https://prof-jwchi.github.io/AIGm/
+주소: https://koreapolytech.github.io/AI_Gm/
