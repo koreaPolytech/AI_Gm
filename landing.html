@@ -130,6 +130,10 @@ summary::after{content:"+";font-size:22px;line-height:1;color:var(--green-deep)}
 details[open] summary::after{content:"−"}
 details p{margin:0 0 20px;color:var(--ink-2)}
 
+/* video */
+.video{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--dark);border:1px solid var(--line);box-shadow:var(--shadow)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
 /* cta */
 .cta{text-align:center}
 .cta h2{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.03em;margin:0 0 10px;line-height:1.2}
@@ -367,6 +371,19 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px;text-align:center}
       <details><summary>프로젝트 경험도 쌓을 수 있나요?</summary><p>1학기에는 소프트웨어 형상관리와 웹개발 팀 프로젝트를, 2학기에는 기업연계 프로젝트와 프로젝트 실습을 진행해 배운 기술을 실제 결과물로 연결합니다.</p></details>
       <details><summary>개발과 인프라를 함께 배우는 이유는?</summary><p>서비스를 만들고 운영하는 전체 과정을 이해하기 위해서입니다. 백엔드·프론트엔드 개발에 데이터베이스, 리눅스, 클라우드를 연결해 서비스의 구조와 동작을 익힙니다.</p></details>
       <details><summary>지원 전에 상담받을 수 있나요?</summary><p>네. 궁금한 점은 <a href="https://open.kakao.com/o/sLiX8kXi" target="_blank" rel="noopener">카카오톡 상담</a>으로 언제든 문의해 주세요.</p></details>
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section id="showcase">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Showcase</div>
+        <h2>졸업생 수료 작품</h2>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/NkxwUpjnh6Q?start=5&amp;rel=0" title="졸업생 수료 작품" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
     </div>
   </section>
 
