@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI융합시스템과 | 한국폴리텍대학 광명융합기술교육원</title>
+<meta name="description" content="AI 시대, 취업의 문을 열어라. 개발·데이터·AI·인프라를 10개월 동안 배우는 한국폴리텍대학 광명융합기술교육원 AI융합시스템과(구 데이터분석과).">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#eef7ef; --surface:#ffffff; --ink:#111511; --ink-2:#3c4640; --muted:#6b766f;
+  --line:#dbe7dd; --green:#2fd35a; --green-deep:#18823a; --green-soft:#c9f1d2; --dark:#141714;
+  --radius:20px; --shadow:0 10px 30px -18px rgba(17,40,22,.35);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b100c; --surface:#141a15; --ink:#eef5ef; --ink-2:#c6d2c8; --muted:#8e9b91; --line:#243027;
+  --green:#3fe26a; --green-deep:#5fe485; --green-soft:#1d3a24; --dark:#050705; --shadow:0 10px 30px -18px rgba(0,0,0,.8);
+}}
+:root[data-theme="dark"]{
+  --bg:#0b100c; --surface:#141a15; --ink:#eef5ef; --ink-2:#c6d2c8; --muted:#8e9b91; --line:#243027;
+  --green:#3fe26a; --green-deep:#5fe485; --green-soft:#1d3a24; --dark:#050705; --shadow:0 10px 30px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+.brand .pill{background:var(--dark);color:#fff;padding:6px 14px;border-radius:999px;font-size:15px}
+.brand small{font-weight:500;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.btn-home{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-apply{background:var(--green);color:#0b1a0f}
+.btn-kakao{background:#fee500;color:#191600}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 56px}
+.hero::before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:var(--green-soft);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:center}
+.eyebrow{display:inline-block;font-weight:700;font-size:14px;color:var(--ink-2);margin-bottom:18px}
+h1{font-size:clamp(44px,8vw,92px);line-height:1.04;letter-spacing:-.04em;margin:0 0 24px;font-weight:900}
+h1 mark{background:var(--green);color:#0b1a0f;padding:0 .12em;border-radius:.14em}
+.lead{font-size:clamp(18px,2.2vw,22px);font-weight:700;margin:0}
+.lead span{display:block;font-weight:500;color:var(--ink-2)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.badge{aspect-ratio:1;border-radius:50%;background:var(--dark);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:14px;padding:12px}
+.badge b{display:block;color:var(--green);font-size:clamp(18px,2.4vw,24px);line-height:1.2;margin:2px 0}
+.badge:nth-child(2){transform:translateY(36px)}
+.badge:nth-child(3){transform:translateX(50%)}
+.tagline{display:inline-block;margin-top:44px;background:var(--green);color:#0b1a0f;font-weight:800;padding:8px 18px;border-radius:999px;border:2px solid var(--dark);transform:rotate(-4deg)}
+
+/* sections */
+section{padding:56px 0}
+.sec-head{margin-bottom:28px}
+.sec-head .kicker{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--green-deep);text-transform:uppercase}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.03em;line-height:1.25;margin:6px 0 8px}
+.sec-head p{margin:0;color:var(--ink-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:0}
+.stats > div{padding:4px 28px}
+.stats > div + div{border-left:1px solid var(--line)}
+.stats h3{margin:0;font-size:28px}
+.stats .note{color:var(--muted);font-size:14px}
+.big{font-size:clamp(56px,8vw,96px);font-weight:900;color:var(--green-deep);letter-spacing:-.04em;line-height:1}
+.big small{font-size:.42em;letter-spacing:0}
+.stat-label{font-weight:700;margin-bottom:6px}
+
+/* grids */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.num{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--green-deep);font-weight:700}
+.card h3{margin:6px 0 8px;font-size:21px;letter-spacing:-.02em}
+.card p{margin:0;color:var(--ink-2)}
+.card dl{margin:16px 0 0;display:grid;gap:10px}
+.card dt{font-size:13px;font-weight:800;color:var(--muted)}
+.card dd{margin:0;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--green-soft);color:var(--ink);padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px}
+
+/* curriculum */
+.term-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.term-head h3{margin:0}
+.term-head strong{font-size:28px;color:var(--green-deep)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:104px 1fr 52px;gap:12px;align-items:center}
+.row .cat{font-weight:700;font-size:14px}
+.row .desc{font-size:14px;color:var(--ink-2)}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.row .h{font-family:ui-monospace,Consolas,monospace;font-weight:700;text-align:right;font-size:14px}
+.total{margin-top:16px;text-align:center;font-weight:700;color:var(--ink-2)}
+
+/* dark band */
+.band{background:var(--dark);color:#fff;border-radius:28px;padding:40px}
+.band .sec-head p{color:#c3ccc5}
+.band .sec-head .kicker{color:var(--green)}
+.band .card{background:#1d221e;border-color:#2b332d;box-shadow:none;color:#fff}
+.band .card p{color:#c3ccc5}
+.band .card h3 b{color:var(--green)}
+
+/* companies */
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.logos span{background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center;padding:12px 6px;font-weight:700;font-size:15px}
+.fine{color:var(--muted);font-size:13px;margin-top:12px}
+
+/* certificates */
+.certs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 16px;position:relative}
+.cert::after{content:"✓";position:absolute;right:14px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#0b1a0f;display:grid;place-items:center;font-weight:900;font-size:13px}
+.cert b{display:block;font-size:17px;padding-right:28px}
+.cert span{display:block;font-size:13px;color:var(--muted)}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+details + details{margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--green-deep)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 20px;color:var(--ink-2)}
+
+/* cta */
+.cta{text-align:center}
+.cta h2{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.03em;margin:0 0 10px;line-height:1.2}
+.cta p{color:#c3ccc5;margin:0 0 26px}
+.cta .actions{justify-content:center}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .badges{max-width:420px}
+  .stats{grid-template-columns:1fr}
+  .stats > div{padding:18px 4px}
+  .stats > div + div{border-left:0;border-top:1px solid var(--line)}
+  .g3{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(2,1fr)}
+  .certs{grid-template-columns:repeat(2,1fr)}
+  .band{padding:28px 18px}
+}
+@media (max-width:640px){
+  .topbar .wrap{justify-content:center}
+  .brand small{display:none}
+  .actions{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr}
+  .btn{padding:10px 8px;font-size:13px;white-space:normal;text-align:center;line-height:1.25}
+  .btn svg{display:none}
+  .hero{padding-top:44px}
+  .badges{grid-template-columns:repeat(3,1fr);gap:8px}
+  .badge{font-size:11px;padding:6px}
+  .badge b{font-size:14px}
+  .badge:nth-child(2),.badge:nth-child(3){transform:none}
+  .tagline{margin-top:20px}
+  .row{grid-template-columns:84px 1fr 44px}
+  .card{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="pill">AI융합시스템과</span><small>한국폴리텍대학 광명융합기술교육원</small></a>
+    <nav class="actions" aria-label="바로가기">
+      <a class="btn btn-home" href="https://www.kopo.ac.kr/gm/content.do?menu=9916" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>AI융합시스템과 홈페이지</a>
+      <a class="btn btn-apply" href="https://ipsi.kopo.ac.kr/poly/wonseo/wonseoSearch.do?daehag_cd=1280000&amp;gwajeong_gb=34" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg>입학지원</a>
+      <a class="btn btn-kakao" href="https://open.kakao.com/o/sLiX8kXi" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡 상담</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">AI융합시스템과 (구 데이터분석과) · Department of AI Convergence Systems</span>
+        <h1>AI 시대,<br><mark>취업의 문</mark>을<br>열어라.</h1>
+        <p class="lead">AI 기술과 기업을 잇는 교육.<span>직접 개발하고, 운영하고, 나의 커리어로.</span></p>
+        <div class="hero-cta">
+          <a class="btn btn-apply" href="https://ipsi.kopo.ac.kr/poly/wonseo/wonseoSearch.do?daehag_cd=1280000&amp;gwajeong_gb=34" target="_blank" rel="noopener">입학원서 접수하기 →</a>
+          <a class="btn btn-home" href="#curriculum">교육과정 보기</a>
+        </div>
+      </div>
+      <div>
+        <div class="badges" aria-hidden="true">
+          <div class="badge"><b>Product<br>Engineer</b>양성</div>
+          <div class="badge">AI 실무<b>취업으로</b>연결</div>
+          <div class="badge">FDE에 적합한<b>AI 풀스택</b>교육</div>
+        </div>
+        <span class="tagline">AI · CLOUD · SECURITY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="card stats">
+        <div>
+          <h3>취업 실적</h3>
+          <div class="note">교육의 끝에서<br>커리어의 시작으로.</div>
+        </div>
+        <div>
+          <div class="stat-label">2025년 취업률</div>
+          <div class="big">100<small>%</small></div>
+        </div>
+        <div>
+          <div class="stat-label">최근 3년간 취업률</div>
+          <div class="big">93<small>% 이상</small></div>
+          <div class="note">학과 제공 실적 기준</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / STRENGTHS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Our strengths</div>
+        <h2>AI를 실제 서비스로 구현하는 기술,<br>당신의 다음 역량이 됩니다.</h2>
+        <p>프로그래밍 기초부터 백엔드·데이터베이스, 클라우드, AI 에이전트, 시스템 엔지니어 과정까지. AI 서비스의 개발·구축·운영을 잇는 실무형 인재를 양성합니다.</p>
+      </div>
+      <div class="g3">
+        <article class="card">
+          <div class="num">01 / FACULTY</div>
+          <h3>현장 전문가 교수·강사진</h3>
+          <p>기업 현장 경험과 현직 전문가의 노하우를 배우는 실무 중심 교육.</p>
+          <dl>
+            <dt>교수진</dt><dd>CJ·SK·신세계 IT 담당, IT 기업 대표 및 공기업 출신</dd>
+            <dt>현직 강사진</dt><dd>시스원·11번가·한아IT·미리캔버스·카카오페이·드림시큐리티 개발·엔지니어·PMO 실무진</dd>
+          </dl>
+        </article>
+        <article class="card">
+          <div class="num">02 / PARTNERSHIP</div>
+          <h3>기업 연계 교육·채용</h3>
+          <p>기업의 실무 요구를 반영하고 취업 준비로 이어지는 연계 과정.</p>
+          <dl>
+            <dt>연계 기업·분야</dt><dd>시스원, SI 개발사, 정보보안·네트워크 기업, 테스트 전문기업 등</dd>
+          </dl>
+          <div class="chips"><span class="chip">시스원 채용연계</span><span class="chip">와이즈와이어즈 채용연계</span><span class="chip">하나금융TI 채용우대</span></div>
+        </article>
+        <article class="card">
+          <div class="num">03 / SPECIALIZATION</div>
+          <h3>IT 전공 심화 특화 과정</h3>
+          <p>목표 직무에 맞춰 전문성을 높이는 진로별 심화 교육.</p>
+          <div class="chips"><span class="chip">AI 개발자</span><span class="chip">시스템 엔지니어</span><span class="chip">테스트 엔지니어</span><span class="chip">정보보안 엔지니어</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section id="curriculum">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Curriculum</div>
+        <h2>10개월, 개발·데이터·AI·인프라를 한 번에</h2>
+        <p>기초-심화-특화의 수준별 강의와 프로젝트로 실무 역량을 완성합니다.</p>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="term-head"><h3>1학기</h3><strong>650h</strong></div>
+          <div class="rows">
+            <div class="row"><span class="cat">백엔드 / 언어</span><div><div class="desc">Java 기초·심화, 웹프로그래밍 기초·심화</div><div class="bar"><i style="width:62%"></i></div></div><span class="h">90h</span></div>
+            <div class="row"><span class="cat">AI</span><div><div class="desc">파이썬 AI 기초·심화, LLM·RAG·랭체인·AI agent 개발</div><div class="bar"><i style="width:62%"></i></div></div><span class="h">90h</span></div>
+            <div class="row"><span class="cat">데이터</span><div><div class="desc">데이터베이스, 데이터관리, 빅데이터분석</div><div class="bar"><i style="width:100%"></i></div></div><span class="h">146h</span></div>
+            <div class="row"><span class="cat">인프라 / 운영</span><div><div class="desc">리눅스 기초·응용, 시스템 관리, AWS 클라우드</div><div class="bar"><i style="width:99%"></i></div></div><span class="h">144h</span></div>
+            <div class="row"><span class="cat">프론트엔드</span><div><div class="desc">프론트엔드 프로그래밍, React 앱 개발</div><div class="bar"><i style="width:49%"></i></div></div><span class="h">72h</span></div>
+            <div class="row"><span class="cat">협업 / 실습</span><div><div class="desc">웹개발 팀 프로젝트</div><div class="bar"><i style="width:74%"></i></div></div><span class="h">108h</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="term-head"><h3>2학기</h3><strong>480h</strong></div>
+          <div class="rows">
+            <div class="row"><span class="cat">인프라 / 운영</span><div><div class="desc">네트워크 엔지니어링, Docker·Kubernetes</div><div class="bar"><i style="width:56%"></i></div></div><span class="h">120h</span></div>
+            <div class="row"><span class="cat">데이터 / AI</span><div><div class="desc">Elasticsearch 검색, 인공지능 개발</div><div class="bar"><i style="width:30%"></i></div></div><span class="h">64h</span></div>
+            <div class="row"><span class="cat">백엔드</span><div><div class="desc">전자정부 프레임워크</div><div class="bar"><i style="width:37%"></i></div></div><span class="h">80h</span></div>
+            <div class="row"><span class="cat">협업 / 실습</span><div><div class="desc">기업연계 프로젝트, 프로젝트 실습</div><div class="bar"><i style="width:100%"></i></div></div><span class="h">216h</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="total">10개월 · 2개 학기 · 안내된 교과 합계 1,160시간</p>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT + CAREERS -->
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div class="sec-head">
+          <div class="kicker">Hands-on</div>
+          <h2>로컬 GPU로 직접 개발하고,<br>양손잡이형 인재로 성장합니다.</h2>
+          <p>개발 직무 능력과 엔지니어 직무 능력을 함께 갖춘 인재를 길러냅니다.</p>
+        </div>
+        <div class="g2" style="margin-bottom:16px">
+          <div class="card"><div class="num">AI 장비</div><h3>AI GPU 로컬서버 <b>NVIDIA DGX</b></h3><p>클라우드에 기대지 않고 학과 GPU 서버에서 AI 모델을 직접 개발·실행합니다.</p></div>
+          <div class="card"><div class="num">피지컬 AI</div><h3><b>4족 보행 로봇</b>과 정밀 협동 로봇</h3><p>피지컬 AI 구현 장비로 AI가 현실에서 움직이는 과정을 실습합니다.</p></div>
+        </div>
+        <div class="g3">
+          <div class="card"><div class="num">풀스택 FDE에 적합한</div><h3><b>AI 개발자</b></h3><p>웹 프론트엔드·서버 백엔드(Spring) 개발과 AI 활용 기술.</p></div>
+          <div class="card"><div class="num">개발이 가능한 양손잡이형</div><h3><b>시스템 엔지니어</b></h3><p>리눅스·가상화·클라우드 인프라, DBA, 성능 테스트 및 튜닝.</p></div>
+          <div class="card"><div class="num">AI DevOps형</div><h3><b>정보보안 인재</b></h3><p>DevOps·AI MLOps, 클라우드(AWS·GCP) 기반 엔터프라이즈 운영.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPANIES -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Careers</div>
+        <h2>졸업생이 선택한 회사</h2>
+        <p>실무 교육과 기업 연계 프로젝트, 배운 역량을 채용 기회로.</p>
+      </div>
+      <div class="logos">
+        <span>시스원</span><span>롯데바이오</span><span>하나펀드파트너스</span><span>하나금융티아이</span><span>LG전자</span>
+        <span>메리츠화재</span><span>알텐코리아</span><span>삼성화재</span><span>디딤</span><span>트랜스코스모스코리아</span>
+      </div>
+      <p class="fine">등 다양한 기업으로 이어지는 커리어 · ※ 취업 실적·졸업생 진출 기업은 학과 제공 자료입니다. 채용 연계는 기업의 모집 및 선발 전형에 따라 운영됩니다.</p>
+    </div>
+  </section>
+
+  <!-- CERTS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Certificates</div>
+        <h2>자격증 취득도 적극 지원합니다</h2>
+        <p>2025년 졸업생 한 명이 교육과정 중 아래 5개 자격증을 모두 취득하고 취업에 성공했습니다.</p>
+      </div>
+      <div class="certs">
+        <div class="cert"><b>정보처리기사</b><span>한국산업인력공단</span></div>
+        <div class="cert"><b>빅데이터분석기사</b><span>한국데이터산업진흥원</span></div>
+        <div class="cert"><b>리눅스마스터 2급</b><span>한국정보통신진흥협회</span></div>
+        <div class="cert"><b>ADsP</b><span>데이터분석준전문가</span></div>
+        <div class="cert"><b>SQLD</b><span>SQL 개발자</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Q&amp;A</div>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <details open><summary>비전공자도 수강할 수 있나요?</summary><p>네. 전공 여부보다 꾸준히 배우려는 의지가 중요합니다. 기초부터 차근차근 익히고 반복 실습으로 역량을 쌓아갑니다.</p></details>
+      <details><summary>프로젝트 경험도 쌓을 수 있나요?</summary><p>1학기에는 소프트웨어 형상관리와 웹개발 팀 프로젝트를, 2학기에는 기업연계 프로젝트와 프로젝트 실습을 진행해 배운 기술을 실제 결과물로 연결합니다.</p></details>
+      <details><summary>개발과 인프라를 함께 배우는 이유는?</summary><p>서비스를 만들고 운영하는 전체 과정을 이해하기 위해서입니다. 백엔드·프론트엔드 개발에 데이터베이스, 리눅스, 클라우드를 연결해 서비스의 구조와 동작을 익힙니다.</p></details>
+      <details><summary>지원 전에 상담받을 수 있나요?</summary><p>네. 궁금한 점은 <a href="https://open.kakao.com/o/sLiX8kXi" target="_blank" rel="noopener">카카오톡 상담</a>으로 언제든 문의해 주세요.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="band cta">
+        <h2>지금, 나의 AI 커리어를<br>시작하세요.</h2>
+        <p>교육과정 · 모집요강 · 상담 안내는 공식 학과 홈페이지에서 확인하세요.</p>
+        <div class="actions">
+          <a class="btn btn-home" href="https://www.kopo.ac.kr/gm/content.do?menu=9916" target="_blank" rel="noopener">AI융합시스템과 홈페이지</a>
+          <a class="btn btn-apply" href="https://ipsi.kopo.ac.kr/poly/wonseo/wonseoSearch.do?daehag_cd=1280000&amp;gwajeong_gb=34" target="_blank" rel="noopener">입학지원</a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/sLiX8kXi" target="_blank" rel="noopener">카카오톡 상담</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">한국폴리텍대학 광명융합기술교육원 · AI융합시스템과 (구 데이터분석과) · <a href="https://www.youtube.com/channel/UCwTOdBeKnZo83qTpqc8-rTQ" target="_blank" rel="noopener">학과 유튜브 채널</a></div>
+</footer>
+</body>
+</html>
