@@ -124,6 +124,14 @@ section{padding:56px 0}
 .logos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .logos span{background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center;padding:12px 6px;font-weight:700;font-size:15px}
 .fine{color:var(--muted);font-size:13px;margin-top:12px}
+.hire{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;background:var(--surface);border:1.5px solid var(--green);border-radius:var(--radius);padding:18px 22px;margin-bottom:32px;box-shadow:var(--shadow)}
+.hire-tag{background:var(--green-soft);color:var(--green-deep);font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.hire-body{display:grid;gap:2px;flex:1;min-width:0}
+.hire-co{font-size:22px;letter-spacing:-.02em;line-height:1.3}
+.hire-role{color:var(--ink-2);font-weight:600}
+.hire-name{font-size:18px;font-weight:800;white-space:nowrap}
+.hire-name small{font-size:13px;font-weight:600;color:var(--muted);margin-right:6px}
+@media (max-width:640px){.hire{flex-direction:column;align-items:flex-start;gap:8px;padding:16px 18px}.hire-body{width:100%}.hire-co{font-size:20px}}
 
 /* certificates */
 .certs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
@@ -366,6 +374,14 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px;text-align:center}
   <!-- COMPANIES -->
   <section>
     <div class="wrap">
+      <div class="hire">
+        <span class="hire-tag">2026년 최종 합격</span>
+        <div class="hire-body">
+          <strong class="hire-co">KB국민은행</strong>
+          <span class="hire-role">AI 플랫폼 개발 부문 최종 합격</span>
+        </div>
+        <span class="hire-name"><small>졸업생</small>김○주</span>
+      </div>
       <div class="sec-head">
         <div class="kicker">Careers</div>
         <h2>졸업생이 선택한 회사</h2>
