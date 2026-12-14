@@ -188,6 +188,16 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px;text-align:center}
   .row{grid-template-columns:84px 1fr 44px}
   .card{padding:22px}
 }
+.mbar{display:none}
+@media (max-width:640px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1.5px solid var(--green);box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+  .mbar[hidden]{display:none}
+  .mbar-txt{display:grid;line-height:1.25;min-width:0}
+  .mbar-txt b{font-size:17px;color:var(--green-deep)}
+  .mbar-txt span{font-size:12px;color:var(--muted);white-space:nowrap}
+  .mbar .btn{flex:none;padding:12px 18px;font-size:15px;white-space:nowrap}
+  body.has-mbar{padding-bottom:76px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 /* 모집 안내 팝업 */
@@ -514,6 +524,25 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px;text-align:center}
     }
   });
   d.showModal();
+})();
+</script>
+<div class="mbar" id="mbar" hidden>
+  <div class="mbar-txt"><b id="mbar-d">원서 접수중</b><span id="mbar-s"></span></div>
+  <a class="btn btn-apply" href="https://ipsi.kopo.ac.kr/poly/wonseo/wonseoSearch.do?daehag_cd=1280000&amp;gwajeong_gb=34" target="_blank" rel="noopener">입학원서 접수 →</a>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('mbar'); if(!bar) return;
+  var rounds=[{n:'1차',end:'2026-12-16T16:00:00+09:00'},{n:'2차',end:'2027-01-15T16:00:00+09:00'}];
+  var now=new Date(), r=null;
+  for(var i=0;i<rounds.length;i++){ if(now<=new Date(rounds[i].end)){ r=rounds[i]; break; } }
+  if(!r) return;
+  var e=new Date(r.end), wd='일월화수목금토'.charAt(e.getDay());
+  var day=function(x){return Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())};
+  var left=Math.round((day(e)-day(now))/864e5);
+  document.getElementById('mbar-d').textContent=r.n+' 마감 '+(left<=0?'D-Day':'D-'+left);
+  document.getElementById('mbar-s').textContent=(e.getMonth()+1)+'/'+e.getDate()+'('+wd+') 16시까지';
+  bar.hidden=false; document.body.classList.add('has-mbar');
 })();
 </script>
 </body>
